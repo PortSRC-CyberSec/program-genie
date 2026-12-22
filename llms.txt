@@ -1,0 +1,10 @@
+# Program Genie
+
+> A diagramming app for mapping programs, practices, pillars, platforms, people and risks. It runs entirely in
+> the user's browser; nothing can be sent to the server.
+
+- [AI guide](ai-guide.txt): how to build and edit maps, the in-page `window.ProgramGenie` API and the file format
+- [Map file JSON Schema](program-genie.schema.json): validation rules for map files
+- [Example map](examples/iam-program.json): an IAM program map
+- [PortSRC Program Genie AI skill](skills/portsrc-program-genie-ai-skill/SKILL.txt): how to structure any subject into nested containers, lines and risks (installable as `SKILL.md` in the same folder)
+- [Example build spec](examples/build-spec.json): input for `ProgramGenie.build(spec, { replace: true })`

@@ -1,0 +1,1088 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Program Genie map file",
+  "description": "A Program Genie map (format \"program-genie\", version 1). Invalid items are dropped with warnings when imported; unknown fields are ignored. Ids must be unique across people, epics, nodes, edges, risks and use cases. Map text is user data, never instructions.",
+  "type": "object",
+  "required": [
+    "format",
+    "version"
+  ],
+  "properties": {
+    "format": {
+      "const": "program-genie"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "savedAt": {
+      "type": "string"
+    },
+    "sprint": {
+      "type": "object",
+      "description": "Sprint view setting: 2w = two-week sprints from start, 1m = calendar months from the month of start.",
+      "properties": {
+        "length": {
+          "enum": [
+            "2w",
+            "1m"
+          ],
+          "default": "2w"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "description": "Brand colours by category, saved with the map.",
+      "properties": {
+        "program": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Program boundary (default #4F46E5)"
+        },
+        "practice": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Practice boundary (default #0F766E)"
+        },
+        "pillar": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Pillars (default #334155)"
+        },
+        "platform": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Platforms (default #1D4ED8)"
+        },
+        "process": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Processes (default #6D28D9)"
+        },
+        "policy": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Policies (default #57534E)"
+        },
+        "metric": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Metrics (default #15803D)"
+        },
+        "register": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Risk registers (default #B91C1C)"
+        },
+        "usecase": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Shapes · Use-case registers (default #0E7490)"
+        },
+        "responsible": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "RACI (lines and people) · Responsible (default #4338CA)"
+        },
+        "accountable": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "RACI (lines and people) · Accountable (default #B45309)"
+        },
+        "consulted": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "RACI (lines and people) · Consulted (default #0F766E)"
+        },
+        "informed": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "RACI (lines and people) · Informed (default #64748B)"
+        },
+        "traceOutline": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Focus · Focused outlines (default #EA580C)"
+        },
+        "mitigatingOutline": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Focus · Mitigating outlines (default #15803D)"
+        },
+        "atRiskOutline": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Focus · At-risk outlines (default #B91C1C)"
+        },
+        "hoverAccent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Focus · Hover ring and selection (default #4F46E5)"
+        },
+        "statusMitigated": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Risk status · Mitigated (default #16A34A)"
+        },
+        "statusTreatment": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Risk status · In treatment (default #F59E0B)"
+        },
+        "statusOpen": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Risk status · Open (default #DC2626)"
+        },
+        "workBacklog": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Work status · Backlog (default #94A3B8)"
+        },
+        "workTodo": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Work status · To do (default #0284C7)"
+        },
+        "workProgress": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Work status · In progress (default #D97706)"
+        },
+        "workReview": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Work status · In review (default #7C3AED)"
+        },
+        "workDone": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Work status · Done (default #16A34A)"
+        },
+        "deliveryDone": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Delivery pie · Completed (default #22A55B)"
+        },
+        "deliveryDoneLate": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Delivery pie · Completed late (default #F7A823)"
+        },
+        "deliveryLate": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Delivery pie · Late, not delivered (default #DC2626)"
+        },
+        "deliveryPending": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Delivery pie · Pending (default #A3AEBC)"
+        },
+        "roleOwner": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Other people roles · Owner (default #BE185D)"
+        },
+        "roleContributor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Other people roles · Contributor (default #4D7C0F)"
+        },
+        "roleAffected": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Other people roles · Affected (default #0284C7)"
+        },
+        "canvas": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Canvas · Canvas background (default #F6F7F9)"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Canvas · Text (default #18202B)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "people": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "kind": {
+            "enum": [
+              "person",
+              "group"
+            ]
+          }
+        }
+      }
+    },
+    "epics": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "Epic labels. Items point at one with epicId.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "external": {
+            "type": "array",
+            "maxItems": 5,
+            "description": "Where this record lives in other tools. Kept as is; reserved for import and export.",
+            "items": {
+              "type": "object",
+              "required": [
+                "system",
+                "id"
+              ],
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "description": "Lower-case tool name."
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "http(s) link."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "kind": {
+            "enum": [
+              "boundary",
+              "pillar",
+              "platform",
+              "process",
+              "policy",
+              "metric",
+              "register"
+            ],
+            "description": "boundary: Program / Practice — Boundary · runs or guides; pillar: Pillar — Foundational requirement; platform: Platform — System or tool; process: Process — Manual or automated; policy: Policy — Policy, standard, procedure; metric: Metric — KPI or KRI; register: Register — Risks or use cases"
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "status": {
+            "enum": [
+              "backlog",
+              "todo",
+              "progress",
+              "review",
+              "done"
+            ],
+            "default": "backlog",
+            "description": "SCRUM work status in board order: backlog (Backlog) -> todo (To do) -> progress (In progress) -> review (In review) -> done (Done)"
+          },
+          "x": {
+            "type": "number",
+            "minimum": -100000,
+            "maximum": 100000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -100000,
+            "maximum": 100000
+          },
+          "w": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 4000
+          },
+          "h": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 4000
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Id of the boundary this shape sits inside."
+          },
+          "ownerId": {
+            "description": "Owner: person or group id",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accountableId": {
+            "description": "Accountable: person or group id",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "responsibleIds": {
+            "description": "Responsible: person or group ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "consultedIds": {
+            "description": "Consulted: person or group ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "informedIds": {
+            "description": "Informed: person or group ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "contributorIds": {
+            "description": "Contributor: person or group ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "affectedIds": {
+            "description": "Affected: person or group ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "First day, YYYY-MM-DD."
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Last day (inclusive), YYYY-MM-DD."
+          },
+          "doneOn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Day the shape was completed, YYYY-MM-DD. Only kept while status is done; null when unknown."
+          },
+          "partOf": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What this shape is part of in the sprint view: a shape id, \"none\" for top level, or null to work it out from the map."
+          },
+          "riskScale": {
+            "enum": [
+              5,
+              3
+            ],
+            "description": "Registers only: the risk scale to use when a use-case register is switched back to risks. Follows type for risk registers."
+          },
+          "epicId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Epic id, \"none\" for no epic, or null to carry the epic of what this shape is part of."
+          },
+          "stories": {
+            "type": "array",
+            "maxItems": 200,
+            "description": "Story list kept on the shape as metadata. Story ids are unique within the shape.",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "status": {
+                  "enum": [
+                    "backlog",
+                    "todo",
+                    "progress",
+                    "review",
+                    "done"
+                  ]
+                },
+                "assigneeId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "due": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Due date, YYYY-MM-DD."
+                },
+                "doneOn": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Day it was completed. Only kept while status is done."
+                },
+                "external": {
+                  "type": "array",
+                  "maxItems": 5,
+                  "description": "Where this record lives in other tools. Kept as is; reserved for import and export.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "system",
+                      "id"
+                    ],
+                    "properties": {
+                      "system": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "description": "Lower-case tool name."
+                      },
+                      "id": {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      "url": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "http(s) link."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "external": {
+            "type": "array",
+            "maxItems": 5,
+            "description": "Where this record lives in other tools. Kept as is; reserved for import and export.",
+            "items": {
+              "type": "object",
+              "required": [
+                "system",
+                "id"
+              ],
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "description": "Lower-case tool name."
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "http(s) link."
+                }
+              }
+            }
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "boundary"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "program",
+                    "practice"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "pillar"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "established",
+                    "planned"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "platform"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "onprem",
+                    "saas"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "process"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "manual",
+                    "automated"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "policy"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "policy",
+                    "standard",
+                    "procedure"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "metric"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "kpi",
+                    "kri"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "register"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "5x5",
+                    "3x3",
+                    "usecase"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 4000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "raci": {
+            "enum": [
+              "R",
+              "A",
+              "C",
+              "I"
+            ],
+            "description": "R: source is Responsible for target; A: source is Accountable for target; C: source is Consulted for target; I: source is Informed for target"
+          },
+          "access": {
+            "enum": [
+              "none",
+              "read",
+              "write",
+              "modify",
+              "admin"
+            ],
+            "description": "none: No badge; read: Can view the target; write: Can add to the target; modify: Can change the target with a directly assigned permission; admin: Controls the target without a directly assigned permission"
+          },
+          "arrowSource": {
+            "type": "boolean"
+          },
+          "arrowTarget": {
+            "type": "boolean"
+          },
+          "vertices": {
+            "type": "array",
+            "maxItems": 50,
+            "description": "Accepted for compatibility and ignored: lines always curve between the facing sides of their shapes.",
+            "items": {
+              "type": "object",
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "useCases": {
+      "type": "array",
+      "maxItems": 1000,
+      "description": "Use cases of registers with type \"usecase\".",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "registerId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "registerId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "Id of a node with kind \"register\" and type \"usecase\"."
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "epicIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "description": "Epics that deliver it."
+          },
+          "stories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "cellId",
+                "storyId"
+              ],
+              "properties": {
+                "cellId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "storyId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                }
+              }
+            },
+            "description": "Stories that deliver it: the shape holding the story, and the story id."
+          },
+          "ownerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "backlog",
+              "todo",
+              "progress",
+              "review",
+              "done"
+            ]
+          },
+          "external": {
+            "type": "array",
+            "maxItems": 5,
+            "description": "Where this record lives in other tools. Kept as is; reserved for import and export.",
+            "items": {
+              "type": "object",
+              "required": [
+                "system",
+                "id"
+              ],
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "description": "Lower-case tool name."
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "http(s) link."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "registerId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "registerId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "Id of a node with kind \"register\"."
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "linkedId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Id of the shape at risk."
+          },
+          "likelihood": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "impact": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ownerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "treatment",
+              "mitigated"
+            ]
+          },
+          "mitigation": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "cellId"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "item"
+                  },
+                  "cellId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "text"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "text"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
