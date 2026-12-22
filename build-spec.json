@@ -1,0 +1,45 @@
+{
+  "name": "IAM Program Map",
+  "people": [
+    { "key": "director", "name": "IAM Director" },
+    { "key": "eng", "name": "IAM Engineering", "kind": "group" },
+    { "key": "audit", "name": "Internal Audit", "kind": "group" },
+    { "key": "workforce", "name": "Workforce", "kind": "group" }
+  ],
+  "epics": [
+    { "key": "lifecycle", "name": "Access lifecycle" },
+    { "key": "privilege", "name": "Zero standing privilege" }
+  ],
+  "shapes": [
+    { "key": "iam", "kind": "boundary", "type": "program", "name": "Identity & Access Management", "owner": "director", "contributors": ["eng"], "affected": ["workforce"] },
+    { "key": "iga", "kind": "pillar", "name": "IGA", "parent": "iam", "epic": "lifecycle", "owner": "director", "contributors": ["eng"], "affected": ["workforce"] },
+    { "key": "pam", "kind": "pillar", "name": "PAM", "parent": "iam", "epic": "privilege", "owner": "director", "contributors": ["eng"] },
+    { "key": "igaPlatform", "kind": "platform", "type": "onprem", "name": "IGA platform", "parent": "iam", "owner": "eng" },
+    { "key": "vault", "kind": "platform", "type": "onprem", "name": "PAM vault", "parent": "iam", "owner": "eng" },
+    { "key": "idp", "kind": "platform", "type": "saas", "name": "IdP", "parent": "iam", "owner": "director", "affected": ["workforce"] },
+    { "key": "review", "kind": "process", "type": "automated", "name": "Access review", "parent": "iam", "stories": ["Agree reviewer list", { "title": "Pilot with Finance", "status": "progress", "assignee": "audit" }], "owner": "eng", "contributors": ["audit"] },
+    { "key": "lp", "kind": "boundary", "type": "practice", "name": "Least Privilege", "owner": "audit" },
+    { "key": "acs", "kind": "policy", "type": "standard", "name": "Access Control", "parent": "lp", "owner": "audit" },
+    { "key": "itdr", "kind": "platform", "type": "saas", "name": "ITDR platform", "owner": "eng" },
+    { "key": "register", "kind": "register", "type": "5x5", "name": "IAM Risk Register", "owner": "director" },
+    { "key": "cases", "kind": "register", "type": "usecase", "name": "IAM Use Cases", "owner": "director" }
+  ],
+  "lines": [
+    { "from": "iga", "to": "igaPlatform", "raci": "R", "access": "modify" },
+    { "from": "pam", "to": "vault", "raci": "R", "access": "modify" },
+    { "from": "igaPlatform", "to": "idp", "raci": "R", "access": "write", "arrows": "both" },
+    { "from": "igaPlatform", "to": "review", "raci": "R" },
+    { "from": "acs", "to": "iga", "raci": "C", "access": "read" },
+    { "from": "itdr", "to": "idp", "raci": "C", "access": "read" }
+  ],
+  "useCases": [
+    { "key": "leaver", "register": "cases", "title": "A leaver loses all access the same day", "epics": ["lifecycle"], "owner": "eng" },
+    { "key": "manager", "register": "cases", "title": "A manager reviews access without IT help", "stories": [{ "shape": "review", "title": "Pilot with Finance" }] }
+  ],
+  "risks": [
+    { "register": "register", "title": "Orphaned accounts after leavers", "linked": "idp", "mitigatedBy": "igaPlatform", "likelihood": 4, "impact": 4, "owner": "director" },
+    { "register": "register", "title": "Standing admin privilege", "linked": "pam", "mitigatedBy": "vault", "likelihood": 4, "impact": 5, "status": "treatment", "owner": "director" },
+    { "register": "register", "title": "False identity validation", "linked": "idp", "mitigatedBy": "itdr", "likelihood": 3, "impact": 4, "status": "treatment", "owner": "eng" },
+    { "register": "register", "title": "MFA gaps on legacy apps", "linked": "idp", "mitigation": "Put legacy apps behind an access proxy", "likelihood": 3, "impact": 3, "owner": "eng" }
+  ]
+}

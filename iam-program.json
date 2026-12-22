@@ -1,0 +1,691 @@
+{
+  "format": "program-genie",
+  "version": 1,
+  "name": "IAM Program Map",
+  "theme": {
+    "program": "#4F46E5",
+    "practice": "#0F766E",
+    "pillar": "#334155",
+    "platform": "#1D4ED8",
+    "process": "#6D28D9",
+    "policy": "#57534E",
+    "metric": "#15803D",
+    "register": "#B91C1C",
+    "usecase": "#0E7490",
+    "responsible": "#4338CA",
+    "accountable": "#B45309",
+    "consulted": "#0F766E",
+    "informed": "#64748B",
+    "traceOutline": "#EA580C",
+    "mitigatingOutline": "#15803D",
+    "atRiskOutline": "#B91C1C",
+    "hoverAccent": "#4F46E5",
+    "statusMitigated": "#16A34A",
+    "statusTreatment": "#F59E0B",
+    "statusOpen": "#DC2626",
+    "workBacklog": "#94A3B8",
+    "workTodo": "#0284C7",
+    "workProgress": "#D97706",
+    "workReview": "#7C3AED",
+    "workDone": "#16A34A",
+    "deliveryDone": "#22A55B",
+    "deliveryDoneLate": "#F7A823",
+    "deliveryLate": "#DC2626",
+    "deliveryPending": "#A3AEBC",
+    "roleOwner": "#BE185D",
+    "roleContributor": "#4D7C0F",
+    "roleAffected": "#0284C7",
+    "canvas": "#F6F7F9",
+    "text": "#18202B"
+  },
+  "sprint": {
+    "length": "2w",
+    "start": "2026-11-23"
+  },
+  "epics": [
+    {
+      "id": "ep-lifecycle",
+      "name": "Access lifecycle",
+      "color": "#4F46E5",
+      "external": []
+    },
+    {
+      "id": "ep-privilege",
+      "name": "Zero standing privilege",
+      "color": "#C2410C",
+      "external": []
+    },
+    {
+      "id": "ep-signin",
+      "name": "One sign-in",
+      "color": "#0F766E",
+      "external": []
+    }
+  ],
+  "people": [
+    {
+      "id": "p-director",
+      "name": "IAM Director",
+      "kind": "person"
+    },
+    {
+      "id": "p-eng",
+      "name": "IAM Engineering",
+      "kind": "group"
+    },
+    {
+      "id": "p-hr",
+      "name": "HR Systems",
+      "kind": "group"
+    },
+    {
+      "id": "p-audit",
+      "name": "Internal Audit",
+      "kind": "group"
+    },
+    {
+      "id": "p-workforce",
+      "name": "Workforce",
+      "kind": "group"
+    },
+    {
+      "id": "p-contractors",
+      "name": "Contractors",
+      "kind": "group"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n-iam",
+      "kind": "boundary",
+      "type": "program",
+      "name": "Identity & Access Management",
+      "x": 60,
+      "y": 90,
+      "parent": null,
+      "ownerId": "p-director",
+      "contributorIds": [
+        "p-eng"
+      ],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": null,
+      "stories": [],
+      "notes": "",
+      "start": "2026-11-23",
+      "end": "2027-01-22",
+      "w": 600,
+      "h": 480,
+      "status": "progress"
+    },
+    {
+      "id": "n-iga",
+      "kind": "pillar",
+      "type": "established",
+      "name": "IGA",
+      "x": 100,
+      "y": 150,
+      "parent": "n-iam",
+      "ownerId": "p-director",
+      "contributorIds": [
+        "p-eng",
+        "p-hr"
+      ],
+      "affectedIds": [
+        "p-workforce",
+        "p-contractors"
+      ],
+      "epicId": "ep-lifecycle",
+      "stories": [],
+      "notes": "",
+      "start": "2026-12-07",
+      "end": "2026-12-18",
+      "status": "progress",
+      "responsibleIds": [
+        "p-eng"
+      ],
+      "consultedIds": [
+        "p-audit"
+      ]
+    },
+    {
+      "id": "n-pam",
+      "kind": "pillar",
+      "type": "established",
+      "name": "PAM",
+      "x": 285,
+      "y": 150,
+      "parent": "n-iam",
+      "ownerId": "p-director",
+      "contributorIds": [
+        "p-eng"
+      ],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": "ep-privilege",
+      "stories": [],
+      "notes": "",
+      "status": "progress",
+      "responsibleIds": [
+        "p-eng"
+      ]
+    },
+    {
+      "id": "n-am",
+      "kind": "pillar",
+      "type": "planned",
+      "name": "Access Management",
+      "x": 470,
+      "y": 150,
+      "parent": "n-iam",
+      "ownerId": null,
+      "contributorIds": [
+        "p-eng"
+      ],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": "ep-signin",
+      "stories": [],
+      "notes": "",
+      "status": "todo"
+    },
+    {
+      "id": "n-igap",
+      "kind": "platform",
+      "type": "onprem",
+      "name": "IGA platform",
+      "x": 90,
+      "y": 330,
+      "parent": "n-iam",
+      "ownerId": "p-director",
+      "contributorIds": [
+        "p-eng"
+      ],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": null,
+      "stories": [],
+      "notes": "",
+      "start": "2026-12-07",
+      "end": "2026-12-18",
+      "status": "done",
+      "doneOn": "2026-12-21"
+    },
+    {
+      "id": "n-vault",
+      "kind": "platform",
+      "type": "onprem",
+      "name": "PAM vault",
+      "x": 275,
+      "y": 330,
+      "parent": "n-iam",
+      "ownerId": "p-eng",
+      "contributorIds": [],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": null,
+      "stories": [
+        {
+          "id": "s-1",
+          "title": "Inventory admin accounts",
+          "status": "progress",
+          "assigneeId": "p-eng",
+          "due": "2026-12-23"
+        },
+        {
+          "id": "s-2",
+          "title": "Rotate shared credentials",
+          "status": "todo",
+          "assigneeId": "p-eng",
+          "due": "2027-01-06"
+        }
+      ],
+      "notes": "",
+      "start": "2026-12-14",
+      "end": "2027-01-08"
+    },
+    {
+      "id": "n-idp",
+      "kind": "platform",
+      "type": "saas",
+      "name": "IdP",
+      "x": 460,
+      "y": 330,
+      "parent": "n-iam",
+      "ownerId": "p-director",
+      "contributorIds": [
+        "p-eng"
+      ],
+      "affectedIds": [
+        "p-workforce",
+        "p-contractors"
+      ],
+      "epicId": null,
+      "stories": [],
+      "notes": "",
+      "start": "2027-01-04",
+      "end": "2027-01-29",
+      "accountableId": "p-director",
+      "responsibleIds": [
+        "p-eng"
+      ],
+      "informedIds": [
+        "p-hr"
+      ]
+    },
+    {
+      "id": "n-review",
+      "kind": "process",
+      "type": "automated",
+      "name": "Access review",
+      "x": 90,
+      "y": 460,
+      "parent": "n-iam",
+      "ownerId": "p-eng",
+      "contributorIds": [
+        "p-audit"
+      ],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": null,
+      "stories": [
+        {
+          "id": "s-1",
+          "title": "Agree reviewer list",
+          "status": "done",
+          "assigneeId": "p-audit",
+          "due": "2026-12-16",
+          "doneOn": "2026-12-15"
+        },
+        {
+          "id": "s-2",
+          "title": "Load entitlement descriptions",
+          "status": "done",
+          "assigneeId": "p-eng",
+          "due": "2026-12-18",
+          "doneOn": "2026-12-18"
+        },
+        {
+          "id": "s-3",
+          "title": "Pilot with Finance",
+          "status": "review",
+          "assigneeId": "p-audit",
+          "due": "2026-12-28"
+        }
+      ],
+      "notes": "",
+      "start": "2026-12-14",
+      "end": "2026-12-30",
+      "status": "review"
+    },
+    {
+      "id": "n-rate",
+      "kind": "metric",
+      "type": "kpi",
+      "name": "Review completion",
+      "x": 275,
+      "y": 460,
+      "parent": "n-iam",
+      "ownerId": "p-audit",
+      "contributorIds": [],
+      "affectedIds": [],
+      "epicId": null,
+      "stories": [],
+      "notes": "",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "status": "done",
+      "doneOn": "2026-12-03"
+    },
+    {
+      "id": "n-lp",
+      "kind": "boundary",
+      "type": "practice",
+      "name": "Least Privilege",
+      "x": 730,
+      "y": 90,
+      "parent": null,
+      "ownerId": "p-audit",
+      "contributorIds": [
+        "p-director"
+      ],
+      "affectedIds": [],
+      "epicId": null,
+      "stories": [],
+      "notes": "",
+      "w": 270,
+      "h": 270
+    },
+    {
+      "id": "n-acs",
+      "kind": "policy",
+      "type": "standard",
+      "name": "Access Control",
+      "x": 780,
+      "y": 160,
+      "parent": "n-lp",
+      "ownerId": "p-audit",
+      "contributorIds": [
+        "p-director"
+      ],
+      "affectedIds": [],
+      "epicId": "ep-privilege",
+      "stories": [],
+      "notes": "",
+      "start": "2027-01-04",
+      "end": "2027-01-15"
+    },
+    {
+      "id": "n-jml",
+      "kind": "policy",
+      "type": "procedure",
+      "name": "Joiner-Mover-Leaver",
+      "x": 780,
+      "y": 255,
+      "parent": "n-lp",
+      "ownerId": "p-hr",
+      "contributorIds": [
+        "p-eng"
+      ],
+      "affectedIds": [],
+      "epicId": "ep-lifecycle",
+      "stories": [],
+      "notes": "",
+      "start": "2027-01-18",
+      "end": "2027-01-29"
+    },
+    {
+      "id": "n-itdr",
+      "kind": "platform",
+      "type": "saas",
+      "name": "ITDR platform",
+      "x": 780,
+      "y": 420,
+      "parent": null,
+      "ownerId": "p-eng",
+      "contributorIds": [],
+      "affectedIds": [
+        "p-workforce"
+      ],
+      "epicId": "ep-privilege",
+      "stories": [],
+      "notes": "",
+      "start": "2027-01-11",
+      "end": "2027-01-29",
+      "status": "todo"
+    },
+    {
+      "id": "n-reg",
+      "kind": "register",
+      "type": "5x5",
+      "name": "IAM Risk Register",
+      "x": 760,
+      "y": 520,
+      "parent": null,
+      "ownerId": "p-director",
+      "contributorIds": [],
+      "affectedIds": [],
+      "epicId": null,
+      "stories": [],
+      "notes": ""
+    },
+    {
+      "id": "n-uc",
+      "kind": "register",
+      "type": "usecase",
+      "name": "IAM Use Cases",
+      "x": 760,
+      "y": 620,
+      "parent": null,
+      "ownerId": "p-director",
+      "contributorIds": [],
+      "affectedIds": [],
+      "epicId": null,
+      "stories": [],
+      "notes": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "source": "n-iga",
+      "target": "n-igap",
+      "raci": "R",
+      "access": "modify",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-2",
+      "source": "n-pam",
+      "target": "n-vault",
+      "raci": "R",
+      "access": "modify",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-3",
+      "source": "n-am",
+      "target": "n-idp",
+      "raci": "R",
+      "access": "write",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-4",
+      "source": "n-igap",
+      "target": "n-review",
+      "raci": "R",
+      "access": "none",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-5",
+      "source": "n-review",
+      "target": "n-rate",
+      "raci": "I",
+      "access": "read",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-6",
+      "source": "n-igap",
+      "target": "n-idp",
+      "raci": "R",
+      "access": "write",
+      "arrowSource": true,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-7",
+      "source": "n-acs",
+      "target": "n-iga",
+      "raci": "C",
+      "access": "read",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-8",
+      "source": "n-itdr",
+      "target": "n-idp",
+      "raci": "C",
+      "access": "read",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    },
+    {
+      "id": "e-9",
+      "source": "n-jml",
+      "target": "n-igap",
+      "raci": "A",
+      "access": "admin",
+      "arrowSource": false,
+      "arrowTarget": true,
+      "vertices": []
+    }
+  ],
+  "risks": [
+    {
+      "id": "r-1",
+      "registerId": "n-reg",
+      "code": "R-01",
+      "title": "Orphaned accounts after leavers",
+      "linkedId": "n-idp",
+      "likelihood": 4,
+      "impact": 4,
+      "ownerId": "p-director",
+      "status": "open",
+      "mitigation": {
+        "kind": "item",
+        "cellId": "n-igap"
+      }
+    },
+    {
+      "id": "r-2",
+      "registerId": "n-reg",
+      "code": "R-02",
+      "title": "Standing admin privilege",
+      "linkedId": "n-pam",
+      "likelihood": 4,
+      "impact": 5,
+      "ownerId": "p-director",
+      "status": "treatment",
+      "mitigation": {
+        "kind": "item",
+        "cellId": "n-vault"
+      }
+    },
+    {
+      "id": "r-3",
+      "registerId": "n-reg",
+      "code": "R-03",
+      "title": "Access review rubber-stamping",
+      "linkedId": "n-igap",
+      "likelihood": 3,
+      "impact": 4,
+      "ownerId": "p-eng",
+      "status": "open",
+      "mitigation": {
+        "kind": "text",
+        "text": "Reviewer coaching and spot checks"
+      }
+    },
+    {
+      "id": "r-4",
+      "registerId": "n-reg",
+      "code": "R-04",
+      "title": "False identity validation",
+      "linkedId": "n-idp",
+      "likelihood": 3,
+      "impact": 4,
+      "ownerId": "p-eng",
+      "status": "treatment",
+      "mitigation": {
+        "kind": "item",
+        "cellId": "n-itdr"
+      }
+    },
+    {
+      "id": "r-5",
+      "registerId": "n-reg",
+      "code": "R-05",
+      "title": "MFA gaps on legacy apps",
+      "linkedId": "n-idp",
+      "likelihood": 3,
+      "impact": 3,
+      "ownerId": "p-eng",
+      "status": "open",
+      "mitigation": {
+        "kind": "text",
+        "text": "Put legacy apps behind an access proxy"
+      }
+    },
+    {
+      "id": "r-6",
+      "registerId": "n-reg",
+      "code": "R-06",
+      "title": "Contractor offboarding delay",
+      "linkedId": "n-iga",
+      "likelihood": 2,
+      "impact": 2,
+      "ownerId": "p-hr",
+      "status": "mitigated",
+      "mitigation": {
+        "kind": "item",
+        "cellId": "n-igap"
+      }
+    }
+  ],
+  "useCases": [
+    {
+      "id": "uc-1",
+      "registerId": "n-uc",
+      "code": "UC-01",
+      "title": "A leaver loses all access the same day",
+      "epicIds": [
+        "ep-lifecycle"
+      ],
+      "stories": [],
+      "ownerId": "p-hr",
+      "status": "progress",
+      "external": []
+    },
+    {
+      "id": "uc-2",
+      "registerId": "n-uc",
+      "code": "UC-02",
+      "title": "An admin gets access only while it is needed",
+      "epicIds": [
+        "ep-privilege"
+      ],
+      "stories": [
+        {
+          "cellId": "n-vault",
+          "storyId": "s-2"
+        }
+      ],
+      "ownerId": "p-eng",
+      "status": "todo",
+      "external": []
+    },
+    {
+      "id": "uc-3",
+      "registerId": "n-uc",
+      "code": "UC-03",
+      "title": "A manager reviews access without IT help",
+      "epicIds": [],
+      "stories": [
+        {
+          "cellId": "n-review",
+          "storyId": "s-1"
+        },
+        {
+          "cellId": "n-review",
+          "storyId": "s-3"
+        }
+      ],
+      "ownerId": "p-audit",
+      "status": "review",
+      "external": []
+    }
+  ]
+}
