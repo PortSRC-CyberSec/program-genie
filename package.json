@@ -1,0 +1,26 @@
+{
+  "name": "program-genie",
+  "version": "1.0.0",
+  "description": "Program map, sprint timeline, risk register and delivery summary that run in the browser",
+  "scripts": {
+    "build": "sh build.sh"
+  },
+  "keywords": [],
+  "author": "PortSRC LLC",
+  "license": "CPAL-1.0",
+  "dependencies": {
+    "@antv/x6": "^2.19.2",
+    "@antv/x6-plugin-clipboard": "^2.1.6",
+    "@antv/x6-plugin-dnd": "^2.1.1",
+    "@antv/x6-plugin-export": "^2.1.6",
+    "@antv/x6-plugin-history": "^2.2.4",
+    "@antv/x6-plugin-keyboard": "^2.2.3",
+    "@antv/x6-plugin-selection": "^2.2.2",
+    "@antv/x6-plugin-snapline": "^2.1.7",
+    "@antv/x6-plugin-transform": "^2.1.8",
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "homepage": "https://portsrc.com",
+  "private": true
+}
